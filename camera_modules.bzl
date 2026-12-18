@@ -1,6 +1,6 @@
 load("//build/kernel/kleaf:kernel.bzl", "ddk_module")
 load("//build/bazel_common_rules/dist:dist.bzl", "copy_to_dist_dir")
-load("//msm-kernel:target_variants.bzl", "get_all_variants")
+load("//build:somc.bzl", "get_all_variants", "KERNEL")
 load(":project_defconfig.bzl", "get_project_defconfig")
 
 def _define_module(target, variant):
@@ -8,7 +8,7 @@ def _define_module(target, variant):
     deps = [
         ":camera_headers",
         ":camera_banner",
-        "//msm-kernel:all_headers",
+        KERNEL + ":all_headers",
     ]
 
     # Generate the defconfig file dynamically
@@ -26,23 +26,31 @@ def _define_module(target, variant):
 
     if target == "pineapple":
         deps.extend([
-            "//vendor/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/qcom/opensource/synx-kernel:{}_modules".format(tv),
-            "//vendor/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
-            "//vendor/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
-            "//vendor/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
-            "//vendor/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
+            "//modules/synx:synx_headers",
+            "//modules/synx:{}_modules".format(tv),
+            "//modules/securemsm:smcinvoke_kernel_headers",
+            "//modules/securemsm:smmu_proxy_headers",
+            "//modules/securemsm:{}_smcinvoke_dlkm".format(tv),
+            "//modules/securemsm:{}_smmu_proxy_dlkm".format(tv),
+            "//modules/mmrm:{}_mmrm_driver".format(tv),
         ])
     if target == "sun":
         deps.extend([
-            "//vendor/qcom/opensource/synx-kernel:synx_headers",
-            "//vendor/qcom/opensource/synx-kernel:{}_modules".format(tv),
-            "//vendor/qcom/opensource/securemsm-kernel:smcinvoke_kernel_headers",
-            "//vendor/qcom/opensource/securemsm-kernel:smmu_proxy_headers",
-            "//vendor/qcom/opensource/securemsm-kernel:{}_smcinvoke_dlkm".format(tv),
-            "//vendor/qcom/opensource/securemsm-kernel:{}_smmu_proxy_dlkm".format(tv),
-            "//vendor/qcom/opensource/mmrm-driver:{}_mmrm_driver".format(tv),
+            "//modules/synx:synx_headers",
+            "//modules/synx:{}_modules".format(tv),
+            "//modules/securemsm:smcinvoke_kernel_headers",
+            "//modules/securemsm:smmu_proxy_headers",
+            "//modules/securemsm:{}_smcinvoke_dlkm".format(tv),
+            "//modules/securemsm:{}_smmu_proxy_dlkm".format(tv),
+            "//modules/mmrm:{}_mmrm_driver".format(tv),
+        ])
+    if target == "waipio":
+        deps.extend([
+            "//modules/mmrm:{}_mmrm_driver".format(tv),
+        ])
+    if target == "kalama":
+        deps.extend([
+            "//modules/mmrm:{}_mmrm_driver".format(tv),
         ])
     ddk_module(
         name = "{}_camera".format(tv),
@@ -216,6 +224,36 @@ def _define_module(target, variant):
                     "drivers/cam_sensor_module/cam_sensor_module_debug.c",
                 ],
             },
+            "CONFIG_SPECTRA_TFE": {
+                True: [
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/ppi_hw/cam_csid_ppi_core.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/ppi_hw/cam_csid_ppi_dev.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/ppi_hw/cam_csid_ppi100.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_hw/cam_tfe_soc.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_hw/cam_tfe_dev.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_hw/cam_tfe_core.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_hw/cam_tfe_bus.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_hw/cam_tfe.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_csid_hw/cam_tfe_csid_dev.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_csid_hw/cam_tfe_csid_soc.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_csid_hw/cam_tfe_csid_core.c",
+                    "drivers/cam_isp/isp_hw_mgr/isp_hw/tfe_csid_hw/cam_tfe_csid.c",
+                    "drivers/cam_isp/isp_hw_mgr/cam_tfe_hw_mgr.c",
+                ],
+            },
+            "CONFIG_SPECTRA_CRE": {
+                True: [
+                    "drivers/cam_cre/cam_cre_hw_mgr/cre_hw/cre_core.c",
+                    "drivers/cam_cre/cam_cre_hw_mgr/cre_hw/cre_soc.c",
+                    "drivers/cam_cre/cam_cre_hw_mgr/cre_hw/cre_dev.c",
+                    "drivers/cam_cre/cam_cre_hw_mgr/cre_hw/top/cre_top.c",
+                    "drivers/cam_cre/cam_cre_hw_mgr/cre_hw/bus_rd/cre_bus_rd.c",
+                    "drivers/cam_cre/cam_cre_hw_mgr/cre_hw/bus_wr/cre_bus_wr.c",
+                    "drivers/cam_cre/cam_cre_hw_mgr/cam_cre_hw_mgr.c",
+                    "drivers/cam_cre/cam_cre_dev.c",
+                    "drivers/cam_cre/cam_cre_context.c",
+                ],
+            },
             "CONFIG_SPECTRA_CUSTOM": {
                 True: [
                     "drivers/cam_cust/cam_custom_hw_mgr/cam_custom_hw1/cam_custom_sub_mod_soc.c",
@@ -250,7 +288,7 @@ def _define_module(target, variant):
         deps = deps,
         kconfig = "Kconfig",
         defconfig = "{}_defconfig_generated".format(tv),
-        kernel_build = "//msm-kernel:{}".format(tv),
+        kernel_build = "{}:{}".format(KERNEL, tv),
     )
 
     copy_to_dist_dir(

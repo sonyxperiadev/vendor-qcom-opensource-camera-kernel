@@ -30,6 +30,18 @@ config SPECTRA_SENSOR
 	  eeprom, flash, csiphy all other module will be included
 	  to make the sensor functional.
 
+config SPECTRA_TFE
+	bool "enable camera TFE module"
+	help
+	  This is enabling camera TFE module.
+	  TFE, TFE CSID and PPI driver files will be included.
+
+config SPECTRA_CRE
+	bool "enable camera CRE module"
+	help
+	  This is enabling camera CRE module.
+	  CRE driver files will be included.
+
 config SPECTRA_USE_CLK_CRM_API
 	bool "enable camera cesta clk feature"
 	help

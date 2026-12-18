@@ -175,4 +175,16 @@ config_setting(
     name = "canoe",
     flag_values = {":project_name": "canoe"},
 )
+config_setting(
+    name = "parrot",
+    flag_values = {":project_name": "parrot"},
+)
+config_setting(
+    name = "waipio",
+    flag_values = {":project_name": "waipio"},
+)
+config_setting(
+    name = "kalama",
+    flag_values = {":project_name": "kalama"},
+)
 
